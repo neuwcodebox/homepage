@@ -1,0 +1,33 @@
+name: Mermaid dependency verification (temporary)
+
+on:
+  push:
+    branches:
+      - feat/mermaid-data-breach-trends
+    paths:
+      - 'package.json'
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate npm lockfile
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Commit lockfile
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: update npm lockfile for Mermaid'
+            git push origin HEAD:refs/heads/feat/mermaid-data-breach-trends
+          fi
+      - run: npm ci
+      - run: npm run build
