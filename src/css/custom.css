@@ -46,3 +46,31 @@
 .doc-date {
   font-size: 0.9rem;
 }
+
+/* Mermaid XY charts: follow the site's light/dark accent and text colors. */
+.markdown svg g[class^="line-plot-"] path {
+  stroke-width: 2.75px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.markdown svg .line-plot-0 path {
+  stroke: var(--ifm-color-primary);
+}
+
+.markdown svg g[class^="bar-plot-"] rect {
+  rx: 3px;
+  ry: 3px;
+}
+
+.markdown svg .bar-plot-0 rect {
+  fill: var(--ifm-color-primary);
+}
+
+.markdown svg :is(.left-axis, .right-axis, .bottom-axis, .top-axis) .label text {
+  fill: var(--ifm-color-emphasis-700);
+}
+
+.markdown svg :is(.left-axis, .right-axis, .bottom-axis, .top-axis) .title text {
+  fill: var(--ifm-font-color-base);
+}
