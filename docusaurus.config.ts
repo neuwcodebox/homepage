@@ -6,6 +6,41 @@ import remarkYouTube from './src/remark/youtube.mjs';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
+const mermaid = {
+  options: {
+    fontFamily: 'system-ui, sans-serif',
+    xyChart: {
+      width: 800,
+      height: 400,
+      titleFontSize: 16,
+      xAxis: {
+        labelFontSize: 13,
+        titleFontSize: 14,
+        tickLength: 4,
+        tickWidth: 1,
+        axisLineWidth: 1,
+      },
+      yAxis: {
+        labelFontSize: 13,
+        titleFontSize: 14,
+        tickLength: 4,
+        tickWidth: 1,
+        axisLineWidth: 1,
+      },
+    },
+    themeVariables: {
+      xyChart: {
+        backgroundColor: 'transparent',
+        plotColorPalette: '#2e8555, #5285bf, #b77935, #9074bc, #b75d82',
+        xAxisLineColor: '#818892',
+        yAxisLineColor: '#818892',
+        xAxisTickColor: '#818892',
+        yAxisTickColor: '#818892',
+      },
+    },
+  },
+};
+
 const config: Config = {
   title: 'Home',
   tagline: '잡다구리',
@@ -84,6 +119,7 @@ const config: Config = {
   ],
 
   themeConfig: {
+    mermaid,
     metadata: [{ name: 'twitter:card', content: 'summary' }],
     navbar: {
       title: 'Home',
@@ -107,7 +143,7 @@ const config: Config = {
       theme: prismThemes.github,
       darkTheme: prismThemes.dracula,
     },
-  } satisfies Preset.ThemeConfig,
+  } satisfies Preset.ThemeConfig & { mermaid: typeof mermaid },
 };
 
 export default config;
