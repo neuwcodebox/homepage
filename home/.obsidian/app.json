@@ -2,5 +2,6 @@
   "attachmentFolderPath": "/",
   "newLinkFormat": "absolute",
   "useMarkdownLinks": true,
-  "useTab": false
+  "useTab": false,
+  "promptDelete": false
 }
